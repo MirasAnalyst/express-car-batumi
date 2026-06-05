@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Express Car Batumi — Premium Car Rental in Georgia</title>
+  <meta name="description" content="Rent premium, economy & SUV cars in Batumi, Georgia. Fast airport delivery, no deposit options, 24/7 support. Drive the Black Sea coast with Express Car Batumi." />
+  <meta property="og:title" content="Express Car Batumi — Premium Car Rental" />
+  <meta property="og:description" content="Premium car rental in Batumi. Airport delivery in 30 minutes. Best rates on the Black Sea coast." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>" />
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__inner">
+      <div class="preloader__logo">EXPRESS<span>CAR</span></div>
+      <div class="preloader__bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Animated background mesh -->
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="blob blob--1"></div>
+    <div class="blob blob--2"></div>
+    <div class="blob blob--3"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#hero" class="nav__logo" data-magnetic>
+        <span class="nav__logo-mark">🚗</span>
+        <span class="nav__logo-text">EXPRESS<b>CAR</b><i>Batumi</i></span>
+      </a>
+      <nav class="nav__links" id="navLinks">
+        <a href="#fleet" data-en="Our Fleet" data-ru="Автопарк">Our Fleet</a>
+        <a href="#why" data-en="Why Us" data-ru="Почему мы">Why Us</a>
+        <a href="#how" data-en="How It Works" data-ru="Как это работает">How It Works</a>
+        <a href="#reviews" data-en="Reviews" data-ru="Отзывы">Reviews</a>
+        <a href="#contact" data-en="Contact" data-ru="Контакты">Contact</a>
+      </nav>
+      <div class="nav__actions">
+        <div class="lang-toggle" id="langToggle" role="group" aria-label="Language">
+          <button class="lang-toggle__btn is-active" data-lang="en">EN</button>
+          <button class="lang-toggle__btn" data-lang="ru">RU</button>
+        </div>
+        <a href="#contact" class="btn btn--primary nav__cta" data-magnetic data-en="Book Now" data-ru="Забронировать">Book Now</a>
+        <button class="nav__burger" id="navBurger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero__glow"></div>
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <div class="hero__badge reveal" data-en="🇬🇪 #1 Car Rental on the Black Sea Coast" data-ru="🇬🇪 №1 аренда авто на Черноморском побережье">🇬🇪 #1 Car Rental on the Black Sea Coast</div>
+          <h1 class="hero__title">
+            <span class="line"><span data-en="Drive" data-ru="Откройте">Drive</span></span>
+            <span class="line hero__title-accent"><span data-en="Batumi" data-ru="Батуми">Batumi</span></span>
+            <span class="line"><span data-en="your way." data-ru="по-своему.">your way.</span></span>
+          </h1>
+          <p class="hero__subtitle reveal" data-en="Premium, economy & SUV rentals delivered to your door or the airport in 30 minutes. No hidden fees. Full insurance. 24/7 support." data-ru="Премиум, эконом и внедорожники с доставкой к двери или в аэропорт за 30 минут. Без скрытых платежей. Полная страховка. Поддержка 24/7.">
+            Premium, economy &amp; SUV rentals delivered to your door or the airport in 30 minutes. No hidden fees. Full insurance. 24/7 support.
+          </p>
+          <div class="hero__actions reveal">
+            <a href="#fleet" class="btn btn--primary btn--lg" data-magnetic data-en="Explore the Fleet" data-ru="Смотреть автопарк">Explore the Fleet</a>
+            <a href="#contact" class="btn btn--ghost btn--lg" data-magnetic data-en="Get a Quote" data-ru="Узнать цену">Get a Quote</a>
+          </div>
+        </div>
+
+        <!-- Quick booking card -->
+        <div class="booking-card reveal" data-reveal-delay="200">
+          <div class="booking-card__title" data-en="Quick Booking" data-ru="Быстрое бронирование">Quick Booking</div>
+          <form class="booking-card__form" id="quickBooking">
+            <label>
+              <span data-en="Pick-up location" data-ru="Место получения">Pick-up location</span>
+              <select name="location" required>
+                <option value="Batumi Airport">Batumi Airport (BUS)</option>
+                <option value="City Center">Batumi City Center</option>
+                <option value="Hotel Delivery">Your Hotel</option>
+                <option value="Kutaisi Airport">Kutaisi Airport (KUT)</option>
+              </select>
+            </label>
+            <div class="booking-card__row">
+              <label>
+                <span data-en="Pick-up" data-ru="Начало">Pick-up</span>
+                <input type="date" name="from" required />
+              </label>
+              <label>
+                <span data-en="Return" data-ru="Возврат">Return</span>
+                <input type="date" name="to" required />
+              </label>
+            </div>
+            <label>
+              <span data-en="Car class" data-ru="Класс авто">Car class</span>
+              <select name="class">
+                <option data-en="Economy" data-ru="Эконом">Economy</option>
+                <option data-en="Sedan" data-ru="Седан">Sedan</option>
+                <option data-en="SUV / Crossover" data-ru="Внедорожник">SUV / Crossover</option>
+                <option data-en="Premium" data-ru="Премиум">Premium</option>
+              </select>
+            </label>
+            <button type="submit" class="btn btn--primary btn--block" data-magnetic data-en="Check Availability" data-ru="Проверить наличие">Check Availability</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Stats strip -->
+      <div class="container">
+        <div class="stats reveal">
+          <div class="stat"><span class="stat__num" data-count="12">0</span><span class="stat__plus">+</span><p data-en="Years on the road" data-ru="Лет на дороге">Years on the road</p></div>
+          <div class="stat"><span class="stat__num" data-count="80">0</span><span class="stat__plus">+</span><p data-en="Cars in the fleet" data-ru="Авто в парке">Cars in the fleet</p></div>
+          <div class="stat"><span class="stat__num" data-count="15000">0</span><span class="stat__plus">+</span><p data-en="Happy travelers" data-ru="Довольных клиентов">Happy travelers</p></div>
+          <div class="stat"><span class="stat__num" data-count="30">0</span><span class="stat__unit">min</span><p data-en="Avg. delivery time" data-ru="Среднее время доставки">Avg. delivery time</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>TOYOTA</span><span>•</span><span>MERCEDES-BENZ</span><span>•</span><span>BMW</span><span>•</span><span>HYUNDAI</span><span>•</span><span>KIA</span><span>•</span><span>LEXUS</span><span>•</span><span>VOLKSWAGEN</span><span>•</span><span>NISSAN</span><span>•</span>
+        <span>TOYOTA</span><span>•</span><span>MERCEDES-BENZ</span><span>•</span><span>BMW</span><span>•</span><span>HYUNDAI</span><span>•</span><span>KIA</span><span>•</span><span>LEXUS</span><span>•</span><span>VOLKSWAGEN</span><span>•</span><span>NISSAN</span><span>•</span>
+      </div>
+    </div>
+
+    <!-- FLEET -->
+    <section class="section" id="fleet">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow" data-en="The Fleet" data-ru="Автопарк">The Fleet</span>
+          <h2 class="section__title" data-en="Pick the car that fits your trip" data-ru="Выберите авто для вашей поездки">Pick the car that fits your trip</h2>
+          <p class="section__lead" data-en="From budget-friendly hatchbacks to full-size SUVs ready for the mountains of Adjara — every car is fresh, fully insured and spotless." data-ru="От бюджетных хэтчбеков до полноразмерных внедорожников для гор Аджарии — каждое авто новое, застраховано и идеально чистое.">From budget-friendly hatchbacks to full-size SUVs ready for the mountains of Adjara — every car is fresh, fully insured and spotless.</p>
+        </div>
+
+        <div class="filters reveal" id="fleetFilters">
+          <button class="filter is-active" data-filter="all" data-en="All cars" data-ru="Все">All cars</button>
+          <button class="filter" data-filter="economy" data-en="Economy" data-ru="Эконом">Economy</button>
+          <button class="filter" data-filter="suv" data-en="SUV" data-ru="Внедорожник">SUV</button>
+          <button class="filter" data-filter="premium" data-en="Premium" data-ru="Премиум">Premium</button>
+        </div>
+
+        <div class="fleet-grid" id="fleetGrid"><!-- cards injected by JS --></div>
+      </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="section section--alt" id="why">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow" data-en="Why Express Car" data-ru="Почему Express Car">Why Express Car</span>
+          <h2 class="section__title" data-en="Renting a car should feel effortless" data-ru="Аренда авто должна быть простой">Renting a car should feel effortless</h2>
+        </div>
+        <div class="features">
+          <article class="feature reveal" data-tilt>
+            <div class="feature__icon">🛬</div>
+            <h3 data-en="Free airport delivery" data-ru="Бесплатная доставка в аэропорт">Free airport delivery</h3>
+            <p data-en="We meet you at Batumi or Kutaisi airport with the keys ready — day or night, no extra charge." data-ru="Встретим вас в аэропорту Батуми или Кутаиси с ключами — днём и ночью, без доплат.">We meet you at Batumi or Kutaisi airport with the keys ready — day or night, no extra charge.</p>
+          </article>
+          <article class="feature reveal" data-reveal-delay="80" data-tilt>
+            <div class="feature__icon">🛡️</div>
+            <h3 data-en="Full insurance included" data-ru="Полная страховка включена">Full insurance included</h3>
+            <p data-en="Every rental comes with CDW & theft protection so you can enjoy the road with total peace of mind." data-ru="Каждая аренда включает страховку CDW и от угона — спокойствие в каждой поездке.">Every rental comes with CDW &amp; theft protection so you can enjoy the road with total peace of mind.</p>
+          </article>
+          <article class="feature reveal" data-reveal-delay="160" data-tilt>
+            <div class="feature__icon">💸</div>
+            <h3 data-en="No hidden fees" data-ru="Без скрытых платежей">No hidden fees</h3>
+            <p data-en="The price you see is the price you pay. Unlimited mileage and transparent terms on every booking." data-ru="Цена, которую вы видите — окончательная. Безлимитный пробег и прозрачные условия.">The price you see is the price you pay. Unlimited mileage and transparent terms on every booking.</p>
+          </article>
+          <article class="feature reveal" data-tilt>
+            <div class="feature__icon">📱</div>
+            <h3 data-en="Book in 2 minutes" data-ru="Бронь за 2 минуты">Book in 2 minutes</h3>
+            <p data-en="Message us on WhatsApp or Instagram and we confirm instantly. No paperwork marathons." data-ru="Напишите нам в WhatsApp или Instagram — подтвердим мгновенно. Без бумажной волокиты.">Message us on WhatsApp or Instagram and we confirm instantly. No paperwork marathons.</p>
+          </article>
+          <article class="feature reveal" data-reveal-delay="80" data-tilt>
+            <div class="feature__icon">🌊</div>
+            <h3 data-en="Local Batumi experts" data-ru="Местные эксперты Батуми">Local Batumi experts</h3>
+            <p data-en="Ask us anything — the best coastal roads, waterfalls and mountain routes. We know Adjara by heart." data-ru="Спросите о лучших дорогах, водопадах и горных маршрутах. Мы знаем Аджарию наизусть.">Ask us anything — the best coastal roads, waterfalls and mountain routes. We know Adjara by heart.</p>
+          </article>
+          <article class="feature reveal" data-reveal-delay="160" data-tilt>
+            <div class="feature__icon">🕐</div>
+            <h3 data-en="24/7 road support" data-ru="Поддержка 24/7">24/7 road support</h3>
+            <p data-en="A flat tyre at midnight? One call and we're on the way. You're never alone on the road." data-ru="Прокол в полночь? Один звонок — и мы в пути. Вы никогда не одни на дороге.">A flat tyre at midnight? One call and we're on the way. You're never alone on the road.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow" data-en="How It Works" data-ru="Как это работает">How It Works</span>
+          <h2 class="section__title" data-en="On the road in three easy steps" data-ru="В пути за три простых шага">On the road in three easy steps</h2>
+        </div>
+        <div class="steps">
+          <div class="step reveal">
+            <div class="step__num">01</div>
+            <h3 data-en="Choose your car" data-ru="Выберите авто">Choose your car</h3>
+            <p data-en="Browse the fleet and tell us your dates. We'll confirm availability in minutes." data-ru="Выберите авто и укажите даты. Подтвердим наличие за минуты.">Browse the fleet and tell us your dates. We'll confirm availability in minutes.</p>
+          </div>
+          <div class="step__line reveal"></div>
+          <div class="step reveal" data-reveal-delay="120">
+            <div class="step__num">02</div>
+            <h3 data-en="We deliver it" data-ru="Мы доставляем">We deliver it</h3>
+            <p data-en="Meet your car at the airport, your hotel or our office — sparkling clean and fuelled up." data-ru="Получите авто в аэропорту, отеле или офисе — чистое и заправленное.">Meet your car at the airport, your hotel or our office — sparkling clean and fuelled up.</p>
+          </div>
+          <div class="step__line reveal" data-reveal-delay="120"></div>
+          <div class="step reveal" data-reveal-delay="240">
+            <div class="step__num">03</div>
+            <h3 data-en="Hit the road" data-ru="В путь">Hit the road</h3>
+            <p data-en="Enjoy Batumi, the mountains and the coast. Return it anywhere — we'll handle the rest." data-ru="Наслаждайтесь Батуми, горами и побережьем. Верните авто где угодно — остальное за нами.">Enjoy Batumi, the mountains and the coast. Return it anywhere — we'll handle the rest.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section section--alt" id="reviews">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow" data-en="Reviews" data-ru="Отзывы">Reviews</span>
+          <h2 class="section__title" data-en="Travelers love driving with us" data-ru="Путешественники любят ездить с нами">Travelers love driving with us</h2>
+          <p class="section__lead"><span class="rating-pill">★★★★★ 4.9 / 5</span> <span data-en="from 900+ verified reviews" data-ru="на основе 900+ отзывов">from 900+ verified reviews</span></p>
+        </div>
+        <div class="reviews" id="reviews-track"><!-- injected --></div>
+      </div>
+    </section>
+
+    <!-- CONTACT / BOOKING -->
+    <section class="section" id="contact">
+      <div class="container contact">
+        <div class="contact__info reveal">
+          <span class="eyebrow" data-en="Get in touch" data-ru="Свяжитесь с нами">Get in touch</span>
+          <h2 class="section__title" data-en="Ready to book your ride?" data-ru="Готовы забронировать?">Ready to book your ride?</h2>
+          <p class="section__lead" data-en="Send us your dates and we'll get back to you within minutes with the best available cars and prices." data-ru="Отправьте даты — ответим за пару минут с лучшими авто и ценами.">Send us your dates and we'll get back to you within minutes with the best available cars and prices.</p>
+
+          <ul class="contact__list">
+            <li><span class="contact__ico">📍</span><div><b data-en="Location" data-ru="Адрес">Location</b><span>Batumi, Adjara, Georgia 🇬🇪</span></div></li>
+            <li><span class="contact__ico">📞</span><div><b data-en="Phone / WhatsApp" data-ru="Телефон / WhatsApp">Phone / WhatsApp</b><a href="tel:+995500000000">+995 500 00 00 00</a></div></li>
+            <li><span class="contact__ico">📷</span><div><b>Instagram</b><a href="https://www.instagram.com/express_car_batumi/" target="_blank" rel="noopener">@express_car_batumi</a></div></li>
+            <li><span class="contact__ico">🕐</span><div><b data-en="Working hours" data-ru="Часы работы">Working hours</b><span data-en="Open 24/7 — every day" data-ru="Круглосуточно — без выходных">Open 24/7 — every day</span></div></li>
+          </ul>
+
+          <div class="contact__socials">
+            <a class="social social--wa" href="https://wa.me/995500000000" target="_blank" rel="noopener" data-magnetic>WhatsApp</a>
+            <a class="social social--ig" href="https://www.instagram.com/express_car_batumi/" target="_blank" rel="noopener" data-magnetic>Instagram</a>
+          </div>
+        </div>
+
+        <form class="contact__form reveal" id="contactForm" data-reveal-delay="120">
+          <div class="field-row">
+            <label class="field"><span data-en="Your name" data-ru="Ваше имя">Your name</span><input type="text" name="name" required placeholder="John Doe" /></label>
+            <label class="field"><span data-en="Phone / WhatsApp" data-ru="Телефон / WhatsApp">Phone / WhatsApp</span><input type="tel" name="phone" required placeholder="+995 ..." /></label>
+          </div>
+          <div class="field-row">
+            <label class="field"><span data-en="Pick-up date" data-ru="Дата получения">Pick-up date</span><input type="date" name="from" required /></label>
+            <label class="field"><span data-en="Return date" data-ru="Дата возврата">Return date</span><input type="date" name="to" required /></label>
+          </div>
+          <label class="field"><span data-en="Which car?" data-ru="Какое авто?">Which car?</span>
+            <select name="car">
+              <option data-en="Economy — from $25/day" data-ru="Эконом — от $25/день">Economy — from $25/day</option>
+              <option data-en="Sedan — from $40/day" data-ru="Седан — от $40/день">Sedan — from $40/day</option>
+              <option data-en="SUV / Crossover — from $55/day" data-ru="Внедорожник — от $55/день">SUV / Crossover — from $55/day</option>
+              <option data-en="Premium — from $90/day" data-ru="Премиум — от $90/день">Premium — from $90/day</option>
+            </select>
+          </label>
+          <label class="field"><span data-en="Message (optional)" data-ru="Сообщение (необязательно)">Message (optional)</span><textarea name="message" rows="3" placeholder="..."></textarea></label>
+          <button type="submit" class="btn btn--primary btn--block btn--lg" data-magnetic data-en="Send Booking Request" data-ru="Отправить заявку">Send Booking Request</button>
+          <p class="form-note" id="formNote" data-en="We reply on WhatsApp within minutes." data-ru="Отвечаем в WhatsApp за пару минут.">We reply on WhatsApp within minutes.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="nav__logo-text footer__logo">EXPRESS<b>CAR</b><i>Batumi</i></div>
+        <p data-en="Premium car rental on the Black Sea coast of Georgia. Drive Batumi your way." data-ru="Премиальная аренда авто на Черноморском побережье Грузии. Откройте Батуми по-своему.">Premium car rental on the Black Sea coast of Georgia. Drive Batumi your way.</p>
+      </div>
+      <div class="footer__col">
+        <h4 data-en="Explore" data-ru="Разделы">Explore</h4>
+        <a href="#fleet" data-en="Our Fleet" data-ru="Автопарк">Our Fleet</a>
+        <a href="#why" data-en="Why Us" data-ru="Почему мы">Why Us</a>
+        <a href="#how" data-en="How It Works" data-ru="Как это работает">How It Works</a>
+        <a href="#reviews" data-en="Reviews" data-ru="Отзывы">Reviews</a>
+      </div>
+      <div class="footer__col">
+        <h4 data-en="Contact" data-ru="Контакты">Contact</h4>
+        <a href="https://wa.me/995500000000" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.instagram.com/express_car_batumi/" target="_blank" rel="noopener">Instagram</a>
+        <a href="tel:+995500000000">+995 500 00 00 00</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year"></span> Express Car Batumi. <span data-en="All rights reserved." data-ru="Все права защищены.">All rights reserved.</span></span>
+      <span data-en="Made with care on the Black Sea coast 🌊" data-ru="Сделано с заботой на берегу Чёрного моря 🌊">Made with care on the Black Sea coast 🌊</span>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/995500000000" class="fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-magnetic>
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413z"/></svg>
+  </a>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
